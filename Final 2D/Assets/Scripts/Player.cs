@@ -17,6 +17,10 @@ public class Player : MonoBehaviour
     private bool _facingLeft;
     private bool _isGrounded;
 
+    private bool _kicking;
+
+    private float _kickTimer = 0f;
+
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
         // Detect input to move player left/right, jump, and kick
@@ -36,7 +40,21 @@ public class Player : MonoBehaviour
 
         if (Input.GetButtonDown("Jump"))
         {
-            Kick();
+            if (!_kicking)
+            {
+                _kickTimer = 0.8f;
+                _kicking = true;
+                Kick();
+            }
+        }
+
+        if (_kicking)
+        {
+            _kickTimer -= Time.deltaTime;
+            if (_kickTimer <= 0)
+            {
+                _kicking = false;
+            }
         }
 
         if (horizontalInput < 0)

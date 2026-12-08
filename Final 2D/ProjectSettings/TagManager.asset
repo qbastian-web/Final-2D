@@ -39,11 +39,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 2887954325
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Explosions
+    uniqueID: 1029065151
+    locked: 0
   - name: Particles
-    uniqueID: 2887954325
+    uniqueID: 1778272481
     locked: 0
   m_RenderingLayers:
   - Default

@@ -26,6 +26,10 @@ public class Kickable : MonoBehaviour
     // ------------------------------------------------------------------------
     public void Kick(Vector3 force, bool left)
     {
+        if (_wasKicked)
+        {
+            return;
+        }
         Vector2 newForce = new Vector2(10f, 3f);
         if (left)
         {
@@ -43,10 +47,10 @@ public class Kickable : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // If this object was kicked, explode.
-        //if (_wasKicked)
-       // {
-            //Explode();
-        //}
+        if (_wasKicked)
+        {
+            Explode();
+        }
     }
 
     // ------------------------------------------------------------------------

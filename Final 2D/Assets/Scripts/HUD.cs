@@ -48,9 +48,9 @@ public class HUD : MonoBehaviour
     public void UpdatePointsText (int commonPoints, int uncommonPoints, int rarePoints)
     {
         // Update all of the text.
-        _commonPointsText.text = commonPoints.ToString();
-        _uncommonPointsText.text = uncommonPoints.ToString();
-        _rarePointsText.text = rarePoints.ToString();
+        _commonPointsText.text = "Common: " + commonPoints.ToString();
+        _uncommonPointsText.text = "Uncommon: " + uncommonPoints.ToString();
+        _rarePointsText.text = "Rare: " + rarePoints.ToString();
     }
 
     // ------------------------------------------------------------------------
